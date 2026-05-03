@@ -1,0 +1,34 @@
+1- Database
+2- SQL
+= Tables -> Rows
+Users => Table
+User => Row
+
+Notefications => Table
+Notefication => Row
+
+Subjects => Table
+Subject => Row
+
+=> SQL = Sum of Tables
+
+3- NoSQL
+= Collections -> Documents
+4- MongoDB
+
+Datababse => NoSQL => MongoDB 
+
+Collections -> Documents
+
+Example:
+Users => Collection
+User => Document
+
+Notefications => Collection
+Notefication => Document
+
+Subjects => Collection
+Subject => Document
+
+=> Collection = [Documents]
+=> MongoDB = Sum of Collections = { Collections }
