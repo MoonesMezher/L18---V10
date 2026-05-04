@@ -5,6 +5,34 @@ class UsersController {
         res.status(200).json({ data: users })
     }
 
+    pagination = async (req, res) => {
+        const page = req._page;
+        const limit = req._limit;
+
+        // 1 => 5
+        // 2 => 5 - 10
+        // 3 => 10 - 15
+        const total = await User.countDocuments();
+        const pages = Math.ceil(total / limit); // 2.1 => 3
+
+        const data = await User
+            .find()
+            .skip((page - 1) * limit)
+            .limit(limit);
+        
+        const isPrev = page > 1;
+        const isNext = page < pages;
+
+        res.status(200).json({
+            total,
+            pages,
+            page,
+            isPrev,
+            isNext,
+            data
+        })
+    }
+
     test = async (req, res) => {
         /* const total = await User.countDocuments();
 
@@ -15,12 +43,23 @@ class UsersController {
             .select("username age");
 
         res.status(200).json(users) */
-        const users = await User
-            .find(/* { age: { $gt: 20 } } */)
+
+        /* const users = await User
+            .find(// { age: { $gt: 20 } })
             .select("age -_id")
             .where("age").gt(20); 
 
-        fn();
+        fn();*/
+
+        /* const users = await User.findByAge(20) */
+        
+        /* await User.find().where("age").gte(20); //statics
+
+        const user = await User.findById("dwqdwd");
+
+        const skillsCount = user.skills.length; // methods */
+
+        const users = await User.find().byActive(false)
 
         res.status(200).json(users)
     }
@@ -31,7 +70,9 @@ class UsersController {
 
         if(!user) return res.status(404).json("This User Not Found");
 
-        res.status(200).json({ data: user })
+        const skills = await user.skillsCount(); // user.skills.length
+
+        res.status(200).json({ data: user, skills })
     }
 
     add = async (req, res) => {
