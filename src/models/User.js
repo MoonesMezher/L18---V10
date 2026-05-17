@@ -22,7 +22,17 @@ const userSchema = new mongoose.Schema({
     address: {
         code: String,
         location: String
-    },
+    }
+    /* profile: {
+        type: {
+            bio: {
+                type: String
+            },
+            avatar: {
+                type: String
+            },
+        }
+    } */
 }, { 
     toJSON: {
         virtuals: true

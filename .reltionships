@@ -1,0 +1,15 @@
+- one-to-one:
+User -> Profile
+
+=> add refrence id to any one from them
+=> embeded
+
+- one-to-many:
+User -> Post
+
+=> add refrence id to the many model
+
+- many-to-many:
+ChatGroup -> User
+
+=> add new model as `pivot table`

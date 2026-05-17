@@ -1,7 +1,11 @@
+const { Profiler } = require("react")
+const Post = require("../models/Post")
 const User = require("../models/User")
+const Profile = require("../models/Profile")
 class UsersController {
     getAll = async (req, res) => {
-        const users = await User.find()
+        const users = await Profile.find().populate("userId")
+        
         res.status(200).json({ data: users })
     }
 
@@ -82,6 +86,8 @@ class UsersController {
             username, age, active: true, skills, email, address }
         );
 
+        const profile = await Profile.create({ userId: user._id });
+
         res.status(201).json({ data: user })
     }
 
@@ -109,6 +115,14 @@ class UsersController {
         const user = await User.findByIdAndDelete(id);
         
         res.status(200).json({ data: null })
+    }
+
+    getUserPosts = async (req, res) => {
+        const id = req.params.id;
+
+        const posts = await Post.find({ userId: id }).populate("userId");
+
+        res.status(200).json({ posts })
     }
 }
 

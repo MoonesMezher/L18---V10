@@ -9,7 +9,9 @@ app.use(express.json());
 app.use(require("morgan")("dev"));
 
 app.get("/api/health", (req, res) => res.status(200).json("Server is Healthy"))
-app.use("/api/v1/users", require("./routes/users.route"))
+app.use("/api/v1/users", require("./routes/users.route"));
+app.use("/api/v1/posts", require("./routes/posts.route"));
+app.use("/api/v1/groups", require("./routes/groups.route"))
 
 app.use(errorHandler)
 app.use(notFound)

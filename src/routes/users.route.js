@@ -10,6 +10,8 @@ router.get("/", asyncHandler(usersController.getAll))
 
 router.get("/pagination", [page], asyncHandler(usersController.pagination))
 
+router.get("/posts/:id", [id], asyncHandler(usersController.getUserPosts))
+
 router.get("/test", asyncHandler(usersController.test))
 
 router.get("/:id", [id], asyncHandler(usersController.getById))
